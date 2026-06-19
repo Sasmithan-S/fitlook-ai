@@ -1,0 +1,37 @@
+# Blueprint Render.com — déploiement gratuit de FitLook AI
+# Render > New > Blueprint > sélectionne ce repo. La DB reste sur Supabase (externe).
+# Les secrets (sync: false) se remplissent dans le dashboard Render, pas dans le repo.
+services:
+  - type: web
+    name: fitlook-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: APP_ENCRYPTION_KEY
+        sync: false
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      - key: FREE_GENERATIONS_LIMIT
+        value: "3"
+      # Renseigne au moins une clé image (sinon mode démo) :
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: FAL_KEY
+        sync: false
+      - key: REPLICATE_API_TOKEN
+        sync: false
+      - key: HUGGINGFACE_API_KEY
+        sync: false
